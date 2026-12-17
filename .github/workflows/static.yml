@@ -31,10 +31,14 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - run: npm ci
+
+      - run: npm run build-only --if-present
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
-      - run: npm run build-only --if-present
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
@@ -43,4 +47,4 @@ jobs:
           path: 'dist'
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@v4
